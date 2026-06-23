@@ -138,15 +138,7 @@ const Dashboard = () => {
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
               {documents.map((doc) => (
-                <div key={doc._id} style={{ 
-                  display: 'flex', 
-                  alignItems: 'center', 
-                  justifyContent: 'space-between',
-                  padding: '16px',
-                  border: '1px solid var(--border-light)',
-                  borderRadius: 'var(--border-radius-sm)',
-                  backgroundColor: 'var(--surface-light)'
-                }}>
+                <div key={doc._id} className="document-card">
                   <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                     {getStatusIcon(doc.status)}
                     <div>

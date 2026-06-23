@@ -253,3 +253,24 @@ p {
   }
 }
 
+.document-card {
+  background-color: var(--surface-light);
+  border: 1px solid var(--border-light);
+  color: var(--text-light);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  border-radius: var(--border-radius-sm);
+  transition: var(--transition);
+}
+
+@media (prefers-color-scheme: dark) {
+  .document-card {
+    background-color: var(--surface-dark) !important;
+    border-color: var(--border-dark) !important;
+    color: var(--text-dark) !important;
+  }
+}
+
+
