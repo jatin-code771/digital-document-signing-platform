@@ -7,6 +7,7 @@ import axios from 'axios';
 export const sendEmail = async ({ to, subject, html }) => {
   const smtpUser = process.env.SMTP_USER;
   const smtpPass = process.env.SMTP_PASS; // This serves as the Brevo API Key / SMTP key
+  const senderEmail = process.env.SENDER_EMAIL || smtpUser;
 
   if (!smtpUser || !smtpPass) {
     console.log(`\n📧 [EMAIL NOTIFICATION MOCK]`);
@@ -25,7 +26,7 @@ export const sendEmail = async ({ to, subject, html }) => {
         {
           sender: {
             name: "Digital Signing Platform",
-            email: smtpUser
+            email: senderEmail
           },
           to: [
             {
@@ -64,7 +65,7 @@ export const sendEmail = async ({ to, subject, html }) => {
       });
 
       const info = await transporter.sendMail({
-        from: `"Digital Signing Platform" <${smtpUser}>`,
+        from: `"Digital Signing Platform" <${senderEmail}>`,
         to,
         subject,
         html,
