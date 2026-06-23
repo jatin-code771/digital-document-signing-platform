@@ -96,7 +96,7 @@ export const prepareDocument = async (req, res) => {
 
     // Send a real email if configured in .env, otherwise mock it in console
     const signerEmail = signers[0]; // For MVP we support single signer
-    await sendEmail({
+    sendEmail({
       to: signerEmail,
       subject: `Signature Request: ${updatedDocument.title}`,
       html: `
@@ -115,7 +115,7 @@ export const prepareDocument = async (req, res) => {
           </p>
         </div>
       `
-    });
+    }).catch(err => console.error("Background email sending error:", err));
 
     res.json(updatedDocument);
   } catch (error) {
