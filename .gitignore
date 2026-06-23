@@ -1,0 +1,16 @@
+# Node modules
+node_modules/
+**/node_modules/
+
+# Environment files (secrets)
+.env
+**/ .env
+.env.local
+
+# Production build outputs
+dist/
+**/dist/
+
+# Local uploads
+backend/uploads/*
+!backend/uploads/.gitkeep
