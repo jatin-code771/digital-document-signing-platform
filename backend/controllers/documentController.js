@@ -2,6 +2,7 @@ import Document from '../models/Document.js';
 import { PDFDocument } from 'pdf-lib';
 import fs from 'fs';
 import path from 'path';
+import { sendEmail } from '../utils/sendEmail.js';
 
 
 // @desc    Upload a new document
@@ -86,10 +87,35 @@ export const prepareDocument = async (req, res) => {
     
     // Print the unique signing link to the console for easy local testing!
     const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:5173';
+    const signingLink = `${frontendUrl}/sign/${updatedDocument._id}`;
+    
     console.log(`\n\n==================================================`);
     console.log(`🎉 SIGNING LINK GENERATED FOR LOCAL TESTING:`);
-    console.log(`${frontendUrl}/sign/${updatedDocument._id}`);
+    console.log(signingLink);
     console.log(`==================================================\n\n`);
+
+    // Send a real email if configured in .env, otherwise mock it in console
+    const signerEmail = signers[0]; // For MVP we support single signer
+    await sendEmail({
+      to: signerEmail,
+      subject: `Signature Request: ${updatedDocument.title}`,
+      html: `
+        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; border: 1px solid #e2e8f0; border-radius: 8px;">
+          <h2 style="color: #4F46E5; margin-top: 0;">Signature Requested</h2>
+          <p>Hello,</p>
+          <p>You have been requested to sign the document: <strong>${updatedDocument.title}</strong>.</p>
+          <div style="margin: 30px 0;">
+            <a href="${signingLink}" target="_blank" style="background-color: #4F46E5; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; font-weight: 500; display: inline-block;">
+              Review and Sign Document
+            </a>
+          </div>
+          <p style="font-size: 0.85rem; color: #64748b;">
+            If you cannot click the button above, copy and paste this link into your web browser:<br />
+            <a href="${signingLink}">${signingLink}</a>
+          </p>
+        </div>
+      `
+    });
 
     res.json(updatedDocument);
   } catch (error) {
