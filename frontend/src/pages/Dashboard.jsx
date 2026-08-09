@@ -19,7 +19,10 @@ const Dashboard = () => {
 
   const fetchDocuments = async () => {
     try {
-      const { data } = await axios.get(`${API_BASE_URL}/api/documents`);
+      const token = localStorage.getItem('token');
+      const { data } = await axios.get(`${API_BASE_URL}/api/documents`, {
+        headers: { Authorization: `Bearer ${token}` }
+      });
       setDocuments(data);
     } catch (error) {
       console.error('Error fetching documents:', error);
@@ -48,10 +51,13 @@ const Dashboard = () => {
     formData.append('file', file);
     formData.append('title', file.name);
 
+    const token = localStorage.getItem('token');
+
     try {
       const { data } = await axios.post(`${API_BASE_URL}/api/documents`, formData, {
         headers: {
-          'Content-Type': 'multipart/form-data'
+          'Content-Type': 'multipart/form-data',
+          Authorization: `Bearer ${token}`
         }
       });
       setFile(null);
